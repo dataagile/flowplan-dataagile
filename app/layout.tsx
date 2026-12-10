@@ -93,6 +93,8 @@ import { contentLabelsCss } from "@/lib/content-labels";
 import { PUBLIC_PAGES_META, publicPagesOrigin } from "@/lib/public-pages";
 import "./dataagile-brand.css";
 import { DataAgileFooter } from "@/components/dataagile-footer";
+import { DataAgileFeedback } from "@/components/dataagile-feedback";
+import { buildInfo } from "@/lib/build-info";
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await requestLocale();
   const say = translate(locale);
@@ -200,6 +202,7 @@ export default async function RootLayout({
           <ClipboardFallback />
           <ConfirmHost />
           <DataAgileFooter />
+          <DataAgileFeedback product="DataAgile Docs" version={buildInfo().version} commit={buildInfo().commit.slice(0, 7)} />
         </LocaleProvider>
       </body>
     </html>
