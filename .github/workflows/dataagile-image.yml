@@ -4,12 +4,25 @@ name: dataagile-image
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
   packages: write
 jobs:
+  test:
+    runs-on: [self-hosted, Linux, X64, ci-devda]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsc --noEmit
+      - run: npm test
   image:
+    needs: test
+    if: github.event_name != 'pull_request'
     runs-on: [self-hosted, Linux, X64, ci-devda]
     steps:
       - uses: actions/checkout@v4
