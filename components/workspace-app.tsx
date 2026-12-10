@@ -7244,7 +7244,7 @@ export default function WorkspaceApp({
           ) : (
             <span className="topbar-note">
               <span className="subtle-dot" />
-              {t("Dein Raum für Ideen", "Your room for ideas")}
+              {t("Portal de documentação", "Documentation portal")}
             </span>
           )}
         </header>
