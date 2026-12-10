@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata() {
   const t = await serverT();
   return {
-    title: t("Vorlagen · Flowplan", "Templates · Flowplan"),
+    title: t("Vorlagen · DataAgile Docs", "Templates · DataAgile Docs"),
     description: t(
       "Fertige Seiten und Datenbanken für Flowplan: Projektplanung, Meeting-Notizen, Team-Wiki, OKRs, Kontakte und mehr – ansehen ohne Konto, mit einem Klick übernehmen.",
       "Ready-made pages and databases for Flowplan: project plans, meeting notes, a team wiki, OKRs, contacts and more – view without an account, take over in one click.",

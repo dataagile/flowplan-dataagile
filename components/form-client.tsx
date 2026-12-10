@@ -104,7 +104,7 @@ export default function FormClient({
     return (
       <main className="public-page survey-page">
         <a href="/" className="public-brand">
-          flowplan
+          DataAgile Docs
         </a>
         <div className="form-preview">
           {closed ? (
@@ -152,7 +152,7 @@ export default function FormClient({
   return (
     <main className="public-page">
       <a href="/" className="public-brand">
-        flowplan
+        DataAgile Docs
       </a>
       <div className="form-preview">
         <div className="form-heading">

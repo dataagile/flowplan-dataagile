@@ -184,7 +184,7 @@ async function renderPublishedPage({
     return (
       <main className="public-page">
         <a className="public-brand" href="/">
-          flowplan
+          DataAgile Docs
         </a>
         <h1>{page.title || t("Ohne Titel", "Untitled")}</h1>
         <p>{t("Diese Seite ist nicht verfügbar: Seiten dieser Art sind auf dieser Instanz ausgeschaltet.", "This page is not available: pages of this kind are switched off on this instance.")}</p>
@@ -339,7 +339,7 @@ async function renderPublishedPage({
           </a>
         ) : (
           <a href="/" className="public-brand">
-            {customHost ? root.title : "flowplan"}{" "}
+            {customHost ? root.title : "DataAgile Docs"}{" "}
             {!customHost && <span className="muted">/ {t("Geteilte Seite", "Shared page")}</span>}
           </a>
         )}

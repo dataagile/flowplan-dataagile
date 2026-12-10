@@ -354,7 +354,7 @@ export function Onboarding({
       open
       wide
       className="onboarding"
-      title={t("Willkommen bei Flowplan", "Welcome to Flowplan")}
+      title={t("Willkommen bei DataAgile Docs", "Welcome to DataAgile Docs")}
       onClose={() => !importing && void finish()}
       onOpenAutoFocus={(e) => {
         e.preventDefault();

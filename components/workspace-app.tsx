@@ -5764,7 +5764,7 @@ export default function WorkspaceApp({
             }}
           >
             <BrandMark size={28} />
-            <span>flowplan</span>
+            <span>DataAgile Docs</span>
             {boot.instance?.name && (
               <small className="instance-name">{boot.instance.name}</small>
             )}
@@ -7244,7 +7244,7 @@ export default function WorkspaceApp({
           ) : (
             <span className="topbar-note">
               <span className="subtle-dot" />
-              {t("Dein Raum für Ideen", "Your room for ideas")}
+              {t("Portal de documentação", "Documentation portal")}
             </span>
           )}
         </header>

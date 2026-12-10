@@ -31,13 +31,13 @@ export function AuthLayout({
       <div className="auth-panel">
         <div className="auth-panel-brand">
           <BrandMark size={34} animation={busy ? "flow" : undefined} />
-          flowplan
+          DataAgile Docs
           {instanceName && <span className="auth-panel-instance"> · {instanceName}</span>}
         </div>
         <p className="auth-panel-line">
-          {t("Raum für deine", "Room for your")}
+          {t("Documentação", "Documentation")}
           <br />
-          {t("nächste große Idee.", "next big idea.")}
+          {t("da DataAgile.", "by DataAgile.")}
         </p>
       </div>
       <div className="auth-side">{children}</div>
