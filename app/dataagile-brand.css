@@ -76,3 +76,29 @@
 
 .auth-panel-line { font-weight: 600; letter-spacing: -0.015em; }
 .brand { font-size: 16px; letter-spacing: -0.015em; white-space: nowrap; }
+
+/* Role names the DataAgile kit widgets (megaphone) expect, mapped to Flowplan's. */
+:root {
+  --text-muted: var(--muted);
+  --text-subtle: var(--muted);
+  --text-body: var(--text);
+  --surface-soft: var(--surface);
+  --surface-dark: #1c1b44;
+  --border-strong: var(--border);
+  --cta: #e21474;
+  --cta-pressed: #b5125b;
+  --on-cta: #ffffff;
+  --accent-text: #127a6b;
+  --accent: #21bea8;
+  --error-text: #9e3318;
+  --chip-bg: var(--hover);
+  --chip-text: var(--text);
+  --btn-hover-border: var(--text);
+}
+[data-theme="dark"] {
+  --accent-text: #21bea8;
+  --error-text: #ff8a66;
+}
+.da-megafone-slot { position: fixed; top: 8px; right: 64px; z-index: 60; }
+.da-dialogo { max-width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 24px; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 12px; }
+.da-dialogo::backdrop { background: #1c1b4499; }
