@@ -91,29 +91,31 @@ import { runningBuild } from "@/lib/offline-assets-server";
 import { BUILD_META, selfHealScript } from "@/lib/stale-copy";
 import { contentLabelsCss } from "@/lib/content-labels";
 import { PUBLIC_PAGES_META, publicPagesOrigin } from "@/lib/public-pages";
+import "./dataagile-brand.css";
+import { DataAgileFooter } from "@/components/dataagile-footer";
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await requestLocale();
   const say = translate(locale);
-  const title = say("Flowplan — Dein Raum für Ideen", "Flowplan — Room for your ideas");
-  const description = say("Flowplan: Dokumente, Datenbanken, Whiteboards und Journal in einem Arbeitsbereich. Open Source, ohne Tracking.", "Flowplan: documents, databases, whiteboards and a journal in one workspace. Open source, without tracking.");
+  const title = say("DataAgile Docs", "DataAgile Docs");
+  const description = say("Portal de documentação da DataAgile.", "DataAgile documentation portal.");
   return {
   metadataBase: new URL(siteUrl()),
   title,
   description,
-  applicationName: "Flowplan",
+  applicationName: "DataAgile Docs",
   // Workspaces are private; the public pages switch indexing on.
   robots: { index: false, follow: false },
   openGraph: {
     type: "website",
-    siteName: "Flowplan",
+    siteName: "DataAgile Docs",
     title,
     description,
     locale: localeTag(locale).replace("-", "_"),
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Flowplan" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "DataAgile Docs" }],
   },
   twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "Flowplan", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "DataAgile Docs", statusBarStyle: "default" },
   other: { "apple-mobile-web-app-capable": "yes" },
   icons: {
     icon: [
@@ -131,8 +133,8 @@ export const viewport: Viewport = {
   // (safe areas in globals.css), the iOS app shows it full screen.
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fcfbf8" },
-    { media: "(prefers-color-scheme: dark)", color: "#16151b" },
+    { media: "(prefers-color-scheme: light)", color: "#fcfdff" },
+    { media: "(prefers-color-scheme: dark)", color: "#14132f" },
   ],
 };
 export default async function RootLayout({
@@ -197,6 +199,7 @@ export default async function RootLayout({
           {/* Copy buttons on a plain-http instance (#62). */}
           <ClipboardFallback />
           <ConfirmHost />
+          <DataAgileFooter />
         </LocaleProvider>
       </body>
     </html>

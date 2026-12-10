@@ -21,19 +21,16 @@ function shapes(svg: string) {
 
 test("the animated mark draws exactly the shapes of the still mark and of public/icon.svg", () => {
   const still = shapes(render());
-  assert.equal(still.length, 9);
+  assert.equal(still.length, 8);
   for (const animation of ["flow", "stack"] as const) assert.deepEqual(shapes(render(animation)), still, animation);
   // The same geometry as the icon (logoSvg is public/icon.svg byte for byte).
   const icon = logoSvg();
-  for (const d of ["M16 6.8 25.2 11.4 16 16 6.8 11.4Z", "M6.8 16 16 20.6 25.2 16", "M6.8 20.6 16 25.2 25.2 20.6"]) {
-    assert.ok(icon.includes(`d="${d}"`), d);
-    assert.ok(render("flow").includes(`d="${d}"`), d);
-  }
-  assert.match(render("flow"), /<rect width="32" height="32" rx="9"/);
-  assert.match(render("flow"), /opacity="\.72"/);
-  assert.match(render("flow"), /opacity="\.42"/);
-  assert.match(render("flow"), /stroke-width="2\.3"/);
-  assert.match(render("flow"), /viewBox="0 0 32 32"/);
+  assert.match(icon, /<path fill="#fff" fill-rule="evenodd" d="M321\.936 7\.536/);
+  assert.match(icon, /<path fill="#21BEA8" fill-rule="evenodd" d="M298\.556 96\.145/);
+  assert.match(render("flow"), /d="M321\.936 7\.536/);
+  assert.match(render("flow"), /d="M298\.556 96\.145/);
+  assert.match(render("flow"), /<rect width="64" height="64" rx="12\.8"/);
+  assert.match(render("flow"), /viewBox="0 0 64 64"/);
 });
 
 test("the classes follow the prop; the mark stays hidden from screen readers and has no style attribute", () => {
@@ -46,7 +43,6 @@ test("the classes follow the prop; the mark stays hidden from screen readers and
     assert.doesNotMatch(svg, /style=/);
     assert.match(svg, /class="brand-mark-ink brand-mark-plan"/);
     assert.match(svg, /class="brand-mark-l1"/);
-    assert.match(svg, /class="brand-mark-l2"/);
   }
 });
 

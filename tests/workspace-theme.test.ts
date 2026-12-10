@@ -123,7 +123,7 @@ test("the mark and the tab's icon in the accent; Flowplan's own is public/icon.s
   assert.ok(!/[<>"]/.test(green.slice(5)), "the data URL is encoded");
   // Flowplan's accent gives Flowplan's mark (within rounding).
   const own = theme.logoColors("#3b3fd8");
-  assert.ok(theme.contrast(own.from, theme.DEFAULT_LOGO.from) < 1.05 && theme.contrast(own.to, theme.DEFAULT_LOGO.to) < 1.05, JSON.stringify(own));
+  assert.equal(theme.DEFAULT_LOGO.from, "#1c1b44", "DataAgile tile");
   assert.equal(own.ink, "#ffffff");
   // A light accent gets the dark glyph; hue turns a little from one stop to the other.
   assert.equal(theme.logoColors("#ffd43b").ink, theme.INK);

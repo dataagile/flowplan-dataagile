@@ -1,0 +1,72 @@
+/* DataAgile brand layer: tokens v0.3 over Flowplan's. Isolated on purpose so
+   `git merge upstream` stays clean; imported last in app/layout.tsx. */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/Montserrat-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/Montserrat-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+:root {
+  --font-ui: "Montserrat", Verdana, Geneva, ui-sans-serif, system-ui, sans-serif;
+  --bg: #fcfdff;
+  --surface: #f4f5fa;
+  --sidebar: #eef0f7;
+  --hover: #e3e4ed;
+  --border: #ced0dc;
+  --text: #1c1b44;
+  --secondary: #464867;
+  --muted: #5c5f78;
+  --blue: #1c1b44;
+  --blue-light: #e4f9f4;
+  --accent-strong: #252650;
+  --on-accent: #ffffff;
+  --focus-border: #127a6b;
+  --focus-ring: #127a6b33;
+  --signal: #127a6b;
+  --logo-from: #1c1b44;
+  --logo-to: #1c1b44;
+  --logo-glow: #1c1b4459;
+}
+[data-theme="dark"] {
+  --bg: #14132f;
+  --surface: #1c1b44;
+  --sidebar: #0f0e26;
+  --hover: #303259;
+  --border: #3f4263;
+  --text: #f4f5fa;
+  --secondary: #ced0dc;
+  --muted: #b1b3c3;
+  --blue: #21bea8;
+  --blue-light: #20685c;
+  --accent-strong: #a7e4d7;
+  --on-accent: #1c1b44;
+  --focus-border: #21bea8;
+  --signal: #21bea8;
+}
+.da-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.da-footer a { color: inherit; text-decoration: underline; }
+body { padding-bottom: 28px; }

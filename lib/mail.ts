@@ -47,7 +47,7 @@ export function mailConfig(): MailConfig | null {
     secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465,
     user: process.env.SMTP_USER || "",
     password: process.env.SMTP_PASSWORD || "",
-    from: process.env.SMTP_FROM || `Flowplan <${process.env.SMTP_USER || "flowplan@localhost"}>`,
+    from: process.env.SMTP_FROM || `DataAgile Docs <${process.env.SMTP_USER || "flowplan@localhost"}>`,
     tlsCa: tlsCaOf(process.env.SMTP_TLS_CA),
     tlsServername: tlsServername("SMTP"),
     tlsRejectUnauthorized: !tlsVerifyOff("SMTP"),
@@ -114,7 +114,7 @@ function send(config: MailConfig, message: Message) {
 const escape = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const appUrl = () => (process.env.APP_URL || "http://localhost:3000").replace(/\/$/, "");
-const instanceName = async () => (await instanceSettings()).name || "Flowplan";
+const instanceName = async () => (await instanceSettings()).name || "DataAgile Docs";
 
 // Plain, readable HTML: one column, the brand colour for the button.
 async function layout(

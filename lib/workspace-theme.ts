@@ -207,7 +207,7 @@ export function readableOn(color: string): { bg: string; ink: string } {
 // to its accent (#3b3fd8 → #4146e6 → #6a3fe0). The glyph is white, or ink
 // on a light accent. The same in light and dark (as Flowplan's own mark).
 export type LogoColors = { from: string; to: string; ink: string };
-export const DEFAULT_LOGO: LogoColors = { from: "#4146e6", to: "#6a3fe0", ink: "#fff" };
+export const DEFAULT_LOGO: LogoColors = { from: "#1c1b44", to: "#1c1b44", ink: "#fff" };
 export function logoColors(accent: string): LogoColors {
   const base = hexToOklch(accent);
   const from = oklchToHex({ l: base.l + 0.027, c: base.c * 1.036, h: base.h });
@@ -219,10 +219,11 @@ export function logoColors(accent: string): LogoColors {
 // public/icon.svg byte for byte (tests/workspace-theme.test.ts), and
 // components/brand-mark.tsx draws the same shapes.
 export function logoSvg({ from, to, ink }: LogoColors = DEFAULT_LOGO) {
+  // DataAgile symbol (brand kit favicon.svg): ink part + fixed aqua part on the tile.
   return (
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs>` +
-    `<rect width="32" height="32" rx="9" fill="url(#g)"/><path d="M16 6.8 25.2 11.4 16 16 6.8 11.4Z" fill="${ink}"/>` +
-    `<g fill="none" stroke="${ink}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 16 16 20.6 25.2 16" opacity=".72"/><path d="M6.8 20.6 16 25.2 25.2 20.6" opacity=".42"/></g></svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient></defs>` +
+    `<rect width="64" height="64" rx="12.8" fill="url(#g)"/><g transform="translate(-85.594 15.082) scale(0.34048)">` +
+    `<path fill="${ink}" fill-rule="evenodd" d="M321.936 7.536L270.366 96.145A1.5 1.5 0 0 0 271.662 98.4L282.443 98.4A7.5 7.5 0 0 0 288.925 94.673L331.826 20.96A1.6 1.6 0 0 1 334.62 21.01L336.27 24.094L345.311 8.559L344.984 7.949A13.2 13.2 0 0 0 321.936 7.536Z M380.517 98.4L390.872 98.4A1.5 1.5 0 0 0 392.194 96.192L358.78 33.736L349.739 49.271L373.904 94.438A7.5 7.5 0 0 0 380.517 98.4Z"/><path fill="#21BEA8" fill-rule="evenodd" d="M298.556 96.145L350.126 7.536A13.2 13.2 0 0 1 373.174 7.949L420.384 96.192A1.5 1.5 0 0 1 419.062 98.4L408.707 98.4A7.5 7.5 0 0 1 402.094 94.438L362.81 21.01A1.6 1.6 0 0 0 360.016 20.96L317.115 94.673A7.5 7.5 0 0 1 310.633 98.4L299.852 98.4A1.5 1.5 0 0 1 298.556 96.145Z"/></g></svg>`
   );
 }
 // The colour the mark is drawn from (#591): its own colour if the look has
