@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await serverT();
   return {
-    title: t("Konto erstellen · Flowplan", "Create account · Flowplan"),
+    title: t("Konto erstellen · DataAgile Docs", "Create account · DataAgile Docs"),
     description: t("Erstelle ein Flowplan-Konto: Dokumente, Datenbanken, Whiteboards und Journal in einem Arbeitsbereich.", "Create a Flowplan account: documents, databases, whiteboards and a journal in one workspace."),
     alternates: { canonical: "/register" },
     robots: { index: true, follow: true },

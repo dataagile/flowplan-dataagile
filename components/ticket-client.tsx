@@ -21,7 +21,7 @@ export default function TicketClient({ token, initial }: { token: string; initia
   return (
     <main className="public-page ticket-page">
       <a href="/" className="public-brand">
-        flowplan
+        DataAgile Docs
       </a>
       <p className="ticket-kicker">{ticket.title}</p>
       <h1>{ticket.subject || t("Deine Anfrage", "Your request")}</h1>

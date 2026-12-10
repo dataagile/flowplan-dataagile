@@ -18,6 +18,8 @@
 }
 :root {
   --font-ui: "Montserrat", Verdana, Geneva, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", Verdana, Geneva, sans-serif;
+  --auth-panel: #1c1b44;
   --bg: #fcfdff;
   --surface: #f4f5fa;
   --sidebar: #eef0f7;
@@ -38,6 +40,7 @@
   --logo-glow: #1c1b4459;
 }
 [data-theme="dark"] {
+  --auth-panel: #0f0e26;
   --bg: #14132f;
   --surface: #1c1b44;
   --sidebar: #0f0e26;
@@ -69,4 +72,6 @@
   border-top: 1px solid var(--border);
 }
 .da-footer a { color: inherit; text-decoration: underline; }
-body { padding-bottom: 28px; }
+:root { --shell-height: calc(100dvh - 28px); }
+
+.auth-panel-line { font-weight: 600; letter-spacing: -0.015em; }
